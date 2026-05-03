@@ -13,7 +13,6 @@ enum {
     PLAYER2 = 2
 };
 
-// --- Fonction pour dessiner un disque rempli ---
 void fillCircle(SDL_Renderer *renderer, int x0, int y0, int radius) {
     for (int w = 0; w < radius * 2; w++) {
         for (int h = 0; h < radius * 2; h++) {
@@ -26,14 +25,12 @@ void fillCircle(SDL_Renderer *renderer, int x0, int y0, int radius) {
     }
 }
 
-// --- Réinitialisation du plateau ---
 void resetBoard(int board[ROWS][COLS]) {
     for (int r = 0; r < ROWS; ++r)
         for (int c = 0; c < COLS; ++c)
             board[r][c] = EMPTY;
 }
 
-// --- Affichage du plateau et des pions ---
 void renderBoard(SDL_Renderer *renderer, int board[ROWS][COLS]) {
     SDL_SetRenderDrawColor(renderer, 0, 0, 150, 255); // bleu
     SDL_RenderClear(renderer);
@@ -41,17 +38,14 @@ void renderBoard(SDL_Renderer *renderer, int board[ROWS][COLS]) {
     for (int r = 0; r < ROWS; ++r) {
         for (int c = 0; c < COLS; ++c) {
 
-            // Bordure noire de chaque case
             SDL_Rect cellRect = { c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE };
             SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
             SDL_RenderDrawRect(renderer, &cellRect);
 
-            // Coordonnées du centre du pion
             int centerX = c * CELL_SIZE + CELL_SIZE / 2;
             int centerY = r * CELL_SIZE + CELL_SIZE / 2;
             int radius = (CELL_SIZE - 20) / 2;
 
-            // Couleur du pion
             if (board[r][c] == EMPTY) {
                 SDL_SetRenderDrawColor(renderer, 20, 20, 60, 255);
             } else if (board[r][c] == PLAYER1) {
@@ -60,7 +54,6 @@ void renderBoard(SDL_Renderer *renderer, int board[ROWS][COLS]) {
                 SDL_SetRenderDrawColor(renderer, 230, 230, 0, 255); // Jaune
             }
 
-            // Dessin du pion rond
             fillCircle(renderer, centerX, centerY, radius);
         }
     }
@@ -68,7 +61,6 @@ void renderBoard(SDL_Renderer *renderer, int board[ROWS][COLS]) {
     SDL_RenderPresent(renderer);
 }
 
-// --- Déposer un pion dans une colonne ---
 int dropPiece(int board[ROWS][COLS], int col, int player, int *outRow) {
     if (col < 0 || col >= COLS) return 0;
 
@@ -82,7 +74,6 @@ int dropPiece(int board[ROWS][COLS], int col, int player, int *outRow) {
     return 0;
 }
 
-// --- Vérification alignements ---
 int checkDirection(int board[ROWS][COLS], int startRow, int startCol, int dRow, int dCol, int player) {
     int count = 0;
 
@@ -114,7 +105,6 @@ int boardIsFull(int board[ROWS][COLS]) {
     return 1;
 }
 
-// --- Programme principal ---
 int main(int argc, char *argv[]) {
     (void)argc; (void)argv;
 
